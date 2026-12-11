@@ -522,11 +522,17 @@ html[data-webgl="off"] .arch {
 /* The lotus from the logo before the wordmark: a mask, so it follows the nav's ink. */
 .brand-lotus {
   display: block;
-  height: 1.75rem;
+  flex-shrink: 0;
+  height: 1.375rem;
   aspect-ratio: 448 / 192;
   background: currentColor;
   -webkit-mask: url("/lotus.png") center / contain no-repeat;
   mask: url("/lotus.png") center / contain no-repeat;
+}
+@media (min-width: 40rem) {
+  .brand-lotus {
+    height: 1.75rem;
+  }
 }
 
 /* Pink lotus petals falling through the name screen, one after another. Each petal falls on

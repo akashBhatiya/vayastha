@@ -17,7 +17,9 @@ const themes = [
   { id: "sand", name: "Sand", swatch: "#40392e" },
 ];
 
-function ThemePicker() {
+// The bar shows a palette button with a dropdown; the phone menu, which has no room in the
+// bar for it, shows the swatches inline instead.
+function ThemePicker({ inline = false }: { inline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
 
@@ -46,6 +48,28 @@ function ThemePicker() {
     setCurrent(id);
     setOpen(false);
   };
+
+  if (inline)
+    return (
+      <div role="radiogroup" aria-label="Colour theme" className="flex items-center gap-3 border-t border-current/15 py-4">
+        <span className="fact mr-auto">Theme</span>
+        {themes.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="radio"
+            aria-checked={current === t.id}
+            aria-label={t.name}
+            onClick={() => pick(t.id)}
+            className={cn(
+              "h-9 w-9 rounded-full ring-1 ring-current/30 ring-offset-2 ring-offset-transparent",
+              current === t.id && "ring-2 ring-current",
+            )}
+            style={{ background: t.swatch }}
+          />
+        ))}
+      </div>
+    );
 
   return (
     <div className="relative" data-theme-picker>
@@ -143,10 +167,10 @@ export default function Nav() {
         solid && tone !== "dark" && "shadow-[0_1px_0_0_color-mix(in_srgb,currentColor_14%,transparent)]",
       )}
     >
-      <div className="flex h-16 items-center justify-between gap-4 px-5 lg:h-[4.5rem] lg:px-[5vw]">
+      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5 lg:h-[4.5rem] lg:px-[5vw]">
         <a
           href="#top"
-          className="voice flex items-center gap-2.5 text-[1.0625rem] tracking-[.2em] no-underline"
+          className="voice flex min-w-0 items-center gap-2 text-[1.0625rem] tracking-[.14em] no-underline sm:gap-2.5 sm:tracking-[.2em]"
           onClick={() => setOpen(false)}
         >
           {/* The lotus from the logo, drawn as a mask so it takes the bar's ink like the name. */}
@@ -160,15 +184,18 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <a
             href="#order"
             onClick={() => setOpen(false)}
             className={cn("tag tag-small", onGhee ? "tag-patina" : "tag-ghee")}
           >
-            Order · ₹{product.price}
+            {/* Phones drop the price so the bar fits; it is on the page right below. */}
+            Order<span className="hidden sm:inline"> · ₹{product.price}</span>
           </a>
-          <ThemePicker />
+          <div className="hidden lg:block">
+            <ThemePicker />
+          </div>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -195,6 +222,7 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
+        <ThemePicker inline />
       </nav>
     </header>
   );
