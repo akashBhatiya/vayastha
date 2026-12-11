@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local env and secrets
+.env*
+!.env.example
+
+# misc
+.DS_Store
+npm-debug.log*
+.vercel
+
+# Impeccable: local-only state (the design record itself is committed)
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+.impeccable/incumbent/

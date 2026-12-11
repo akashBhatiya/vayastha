@@ -1,0 +1,568 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Verdigris: the ground of the hero, the washing and the close. */
+  --color-patina-950: #08211f;
+  --color-patina-900: #0c302d;
+  --color-patina-800: #103f3b;
+  --color-verdigris: #9fd0c2;
+  /* Bronze: the plate, and every edge a hand touches. */
+  --color-bronze: #b5733c;
+  --color-bronze-lit: #e0a468;
+  --color-bronze-deep: #7a4721;
+  /* Ghee: the cool white it is washed to. */
+  --color-ghee: #f4f5ef;
+  --color-ink: #0d2a27;
+  --color-ink-soft: #3d5d58;
+  --color-fault: #9b2c1f;
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-anek-deva), var(--font-anek), sans-serif;
+}
+
+html {
+  background: var(--color-patina-800);
+  color: var(--color-ghee);
+  scrollbar-color: var(--color-bronze) var(--color-patina-950);
+  scroll-padding-top: 5rem;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--color-bronze-deep);
+}
+.lenis,
+.lenis body {
+  height: auto;
+}
+::selection {
+  background: var(--color-bronze-lit);
+  color: var(--color-patina-950);
+}
+:focus-visible {
+  outline: 2px solid var(--color-bronze-lit);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+[data-ground="ghee"] :focus-visible {
+  outline-color: var(--color-bronze-deep);
+}
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Type: one family, ranked by width. Wide speaks, condensed states facts. ── */
+@layer components {
+  .voice {
+    font-stretch: 125%;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .fact {
+    font-stretch: 78%;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .count {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+  }
+  .deva {
+    font-family: var(--font-deva);
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
+
+/* ── The 3D stage: one fixed canvas between each section's ground and its copy. ── */
+.stage {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+.stage-still {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html[data-webgl="off"] .stage,
+html:not([data-webgl]) .stage {
+  visibility: hidden;
+}
+html[data-webgl="off"] .stage-still {
+  display: block;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 35rem;
+  overflow: clip;
+  background: var(--color-patina-800);
+}
+/* The headline arcs over the plate's far rim, and its top sits about half the plate's width
+   above the plate's centre. The height term in each width keeps that arc clear of the
+   navigation bar on short screens, whatever the width. */
+.plate-hero {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(132vw, calc((47svh - 5.75rem) * 1.9));
+  aspect-ratio: 1 / 0.72;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.jar-hero {
+  position: absolute;
+  right: 3vw;
+  bottom: max(27svh, 13rem);
+  height: 20svh;
+  aspect-ratio: 1 / 1.02;
+  pointer-events: none;
+}
+.hero-copy {
+  position: absolute;
+  z-index: 20;
+  inset: auto 1.25rem 1.25rem;
+}
+.arch {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  fill: var(--color-ghee);
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+/* The straight headline stands in until the plate exists to carry the arched one. */
+.hero-title {
+  position: absolute;
+  z-index: 20;
+  inset: 22svh 1.25rem auto;
+  font-size: clamp(2.5rem, 11vw, 5rem);
+}
+html[data-webgl="on"] .hero-title {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* While the scene loads the title waits; if the scene is slow, the title stops waiting. */
+html:not([data-webgl]) .hero-title {
+  opacity: 0;
+  animation: title-stops-waiting 0.4s 2.2s forwards;
+}
+@keyframes title-stops-waiting {
+  to {
+    opacity: 1;
+  }
+}
+html[data-webgl="off"] .arch {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .plate-hero {
+    left: 62%;
+    top: 72%;
+    width: min(62vw, calc((72svh - 7.25rem) * 1.9));
+  }
+  .jar-hero {
+    right: 6vw;
+    bottom: 9svh;
+    height: 35svh;
+  }
+  .hero-copy {
+    inset: auto auto 8svh 4vw;
+    width: 15.5rem;
+  }
+  .hero-title {
+    inset: 16svh auto auto 5vw;
+    max-width: 14ch;
+  }
+}
+@media (min-width: 1280px) {
+  .plate-hero {
+    left: 61%;
+    width: min(70vw, calc((72svh - 7.25rem) * 1.9));
+  }
+  .hero-copy {
+    left: 5vw;
+  }
+}
+
+/* ── The washing ── */
+.wash {
+  position: relative;
+  height: 480vh;
+  background: var(--color-patina-800);
+}
+.wash-pin {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 100svh;
+}
+.plate-wash {
+  --plate-x: 50%;
+  --plate-y: 37svh;
+  position: absolute;
+  left: var(--plate-x);
+  top: var(--plate-y);
+  width: min(90vw, 50svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+/* At the hundredth wash the white of the ghee floods out from the plate and becomes the page. */
+.wipe {
+  position: absolute;
+  inset: 0 0 -30vh;
+  background: var(--color-ghee);
+  clip-path: circle(calc(var(--wipe, 0) * 150vmax) at 50% 37svh);
+  pointer-events: none;
+}
+.wash-read {
+  position: absolute;
+  inset: 65svh 1.25rem auto;
+}
+/* The name at the hundredth wash, inside the plate's ring of a hundred ticks. Sits below
+   the nav strip so the ring never runs under it. */
+.name-seal {
+  position: absolute;
+  inset: 4rem 0 0;
+  display: grid;
+  place-items: center;
+}
+.name-ring {
+  position: absolute;
+  width: min(calc(100svh - 7rem), 94vw, 46rem);
+  aspect-ratio: 1;
+  color: var(--color-bronze-deep);
+}
+.name-body {
+  position: relative;
+}
+.name-rule {
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  margin: 0.75rem auto 0;
+  background: currentColor;
+  opacity: 0.22;
+}
+@media (min-width: 1024px) {
+  .name-seal {
+    inset-block-start: 4.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .plate-wash {
+    --plate-x: 61%;
+    --plate-y: 52svh;
+    width: min(74svh, 50vw);
+  }
+  .wipe {
+    clip-path: circle(calc(var(--wipe, 0) * 150vmax) at 61% 52svh);
+  }
+  .wash-read {
+    inset: 50% auto auto 6vw;
+    width: min(26vw, 23rem);
+    transform: translateY(-50%);
+  }
+}
+
+/* ── After the washing: washed-white ground ── */
+[data-ground="ghee"] {
+  background: var(--color-ghee);
+  color: var(--color-ink);
+}
+.jar-stage {
+  position: relative;
+  height: 44svh;
+}
+.jar-detail {
+  position: absolute;
+  left: 41%;
+  top: 54%;
+  height: 25svh;
+  aspect-ratio: 1 / 1.02;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .jar-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .jar-detail {
+    left: 48%;
+    top: 52%;
+    height: 36svh;
+  }
+}
+
+/* ── Controls: stamped tags and round discs ── */
+@layer components {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.15;
+    text-decoration: none;
+    transition:
+      background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tag {
+    position: relative;
+    white-space: nowrap;
+    padding-bottom: 1rem;
+  }
+  .tag::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.75rem 0.34rem;
+    height: 0.28rem;
+    background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 0.4375rem);
+    opacity: 0.3;
+    transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tag:hover::after,
+  .tag:focus-visible::after {
+    opacity: 1;
+  }
+  .tag:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .tag-ghee {
+    background: var(--color-ghee);
+    color: var(--color-ink);
+  }
+  .tag-patina {
+    background: var(--color-patina-800);
+    color: var(--color-ghee);
+  }
+  .tag-ghee:hover,
+  .tag-patina:hover {
+    background: var(--color-bronze-lit);
+    color: var(--color-patina-950);
+  }
+  .disc {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      opacity 0.2s;
+  }
+  .disc:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-ghee);
+    border-color: var(--color-ink);
+  }
+  .disc:disabled {
+    opacity: 0.3;
+  }
+  .field {
+    width: 100%;
+    padding: 0.7rem 0;
+    border: 0;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1.125rem;
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field::placeholder {
+    color: var(--color-ink-soft);
+  }
+  .field:hover {
+    border-bottom-color: var(--color-ink);
+  }
+  .field:focus-visible {
+    border-bottom-color: var(--color-bronze-deep);
+    box-shadow: 0 1.5px 0 var(--color-bronze-deep);
+    outline: none;
+  }
+  .field[aria-invalid="true"] {
+    border-bottom-color: var(--color-fault);
+    box-shadow: 0 1.5px 0 var(--color-fault);
+  }
+
+  .tag-small {
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem 0.85rem;
+    font-size: 0.9375rem;
+  }
+  .tag-small::after {
+    inset: auto 0.6rem 0.3rem;
+    height: 0.22rem;
+  }
+}
+
+/* ── Close ── */
+.foot {
+  position: relative;
+  overflow: clip;
+  background: var(--color-patina-900);
+  padding-bottom: calc(min(118vw, 54rem) * 0.6);
+}
+.plate-foot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(118vw, 54rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, 55%);
+  z-index: 20;
+  pointer-events: none;
+}
+/* The closing line rides the returning plate's rim, as the headline rode it at the start. */
+.foot-arc {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-ghee);
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 56px;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 639px) {
+  .foot-arc {
+    font-size: 50px;
+  }
+  .ring-arc {
+    font-size: 10.6px;
+  }
+}
+.ring-arc {
+  fill: var(--color-ink-soft);
+  font-family: var(--font-sans);
+  font-stretch: 78%;
+  font-weight: 600;
+  font-size: 8.4px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The lotus from the logo before the wordmark: a mask, so it follows the nav's ink. */
+.brand-lotus {
+  display: block;
+  height: 1.75rem;
+  aspect-ratio: 448 / 192;
+  background: currentColor;
+  -webkit-mask: url("/lotus.png") center / contain no-repeat;
+  mask: url("/lotus.png") center / contain no-repeat;
+}
+
+/* Pink lotus petals falling through the name screen, one after another. Each petal falls on
+   an outer element and sways and turns on an inner one, so the two motions don't fight. */
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petal-fall {
+  position: absolute;
+  top: 0;
+  animation: petal-fall linear infinite both;
+}
+.petals:not([data-on]) .petal-fall,
+.petals:not([data-on]) .petal-sway {
+  animation-play-state: paused;
+}
+.petal-sway {
+  display: block;
+  aspect-ratio: 24 / 36;
+  animation: petal-sway ease-in-out infinite alternate both;
+  filter: drop-shadow(0 2px 3px rgb(160 60 95 / 0.18));
+}
+.petal-sway svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-12vh);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(108vh);
+    opacity: 0;
+  }
+}
+@keyframes petal-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1)) rotate(0deg) rotateX(0deg);
+  }
+  to {
+    transform: translateX(var(--sway)) rotate(var(--spin)) rotateX(38deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+}

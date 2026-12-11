@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:30:00+05:30",
+  "title": "Design System: Vayastha",
+  "extensions": {
+    "colorMeta": {
+      "patina-950": {
+        "role": "primary",
+        "displayName": "Patina Black",
+        "canonical": "#08211f",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      },
+      "patina-900": {
+        "role": "primary",
+        "displayName": "Deep Patina",
+        "canonical": "#0c302d",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      },
+      "patina-800": {
+        "role": "primary",
+        "displayName": "Verdigris Ground",
+        "canonical": "#103f3b",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      },
+      "verdigris": {
+        "role": "tertiary",
+        "displayName": "Verdigris Bloom",
+        "canonical": "#9fd0c2",
+        "tonalRamp": [
+          "#0b2a25",
+          "#184a41",
+          "#2f6e61",
+          "#519283",
+          "#77b3a3",
+          "#9fd0c2",
+          "#c6e5db",
+          "#e8f5f0"
+        ]
+      },
+      "bronze": {
+        "role": "secondary",
+        "displayName": "Plate Bronze",
+        "canonical": "#b5733c",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "bronze-lit": {
+        "role": "secondary",
+        "displayName": "Lit Bronze",
+        "canonical": "#e0a468",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "bronze-deep": {
+        "role": "secondary",
+        "displayName": "Deep Bronze",
+        "canonical": "#7a4721",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "ghee": {
+        "role": "neutral",
+        "displayName": "Washed Ghee",
+        "canonical": "#f4f5ef",
+        "tonalRamp": [
+          "#1b1c18",
+          "#3b3d36",
+          "#62655b",
+          "#8e9185",
+          "#b7baae",
+          "#d8dad0",
+          "#f4f5ef",
+          "#fafbf7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Patina Ink",
+        "canonical": "#0d2a27",
+        "tonalRamp": [
+          "#061614",
+          "#0d2a27",
+          "#1f423d",
+          "#3d5d58",
+          "#688580",
+          "#9bb0ac",
+          "#cdd9d6",
+          "#eef3f1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3d5d58",
+        "tonalRamp": [
+          "#061614",
+          "#0d2a27",
+          "#1f423d",
+          "#3d5d58",
+          "#688580",
+          "#9bb0ac",
+          "#cdd9d6",
+          "#eef3f1"
+        ]
+      },
+      "fault": {
+        "role": "neutral",
+        "displayName": "Fault Red",
+        "canonical": "#9b2c1f",
+        "tonalRamp": [
+          "#2b0a06",
+          "#55150d",
+          "#7b2016",
+          "#9b2c1f",
+          "#bd4f3f",
+          "#d98577",
+          "#edbcb3",
+          "#faeae7"
+        ]
+      },
+      "scene-plate-bronze": {
+        "role": "scene",
+        "displayName": "Plate bronze (3D)",
+        "canonical": "#c48345",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-plate-well": {
+        "role": "scene",
+        "displayName": "Plate well floor (3D)",
+        "canonical": "#8d5426",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-plate-crease": {
+        "role": "scene",
+        "displayName": "Plate crease (3D)",
+        "canonical": "#6f5a37",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-plate-edge": {
+        "role": "scene",
+        "displayName": "Plate lip (3D)",
+        "canonical": "#8f5a2c",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-tick-engraved": {
+        "role": "scene",
+        "displayName": "Unfilled rim tick (3D)",
+        "canonical": "#4a2c14",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-ghee-raw": {
+        "role": "scene",
+        "displayName": "Raw ghee (3D)",
+        "canonical": "#cf8f17",
+        "tonalRamp": [
+          "#2e1f04",
+          "#5c3f08",
+          "#8f620f",
+          "#cf8f17",
+          "#e0aa3f",
+          "#ebc572",
+          "#f4dfaa",
+          "#fbf3df"
+        ]
+      },
+      "scene-ghee-washed": {
+        "role": "scene",
+        "displayName": "Washed ghee (3D)",
+        "canonical": "#f8f6ee",
+        "tonalRamp": [
+          "#1b1c18",
+          "#3b3d36",
+          "#62655b",
+          "#8e9185",
+          "#b7baae",
+          "#d8dad0",
+          "#f4f5ef",
+          "#fafbf7"
+        ]
+      },
+      "scene-water-deep": {
+        "role": "scene",
+        "displayName": "Water, deep tint (3D)",
+        "canonical": "#07302d",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      },
+      "scene-water-sky": {
+        "role": "scene",
+        "displayName": "Water, sky tint (3D)",
+        "canonical": "#d9efe8",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      },
+      "scene-jar-glass-base": {
+        "role": "scene",
+        "displayName": "Jar glass, base (3D)",
+        "canonical": "#9d9580",
+        "tonalRamp": [
+          "#1c1a12",
+          "#3a3525",
+          "#584f38",
+          "#62593f",
+          "#9d9580",
+          "#b9b29c",
+          "#cfc6ac",
+          "#ece8da"
+        ]
+      },
+      "scene-jar-glass-wall": {
+        "role": "scene",
+        "displayName": "Jar glass, wall (3D)",
+        "canonical": "#62593f",
+        "tonalRamp": [
+          "#1c1a12",
+          "#3a3525",
+          "#584f38",
+          "#62593f",
+          "#9d9580",
+          "#b9b29c",
+          "#cfc6ac",
+          "#ece8da"
+        ]
+      },
+      "scene-jar-glass-top": {
+        "role": "scene",
+        "displayName": "Jar glass, shoulder (3D)",
+        "canonical": "#584f38",
+        "tonalRamp": [
+          "#1c1a12",
+          "#3a3525",
+          "#584f38",
+          "#62593f",
+          "#9d9580",
+          "#b9b29c",
+          "#cfc6ac",
+          "#ece8da"
+        ]
+      },
+      "scene-jar-glass-sheen": {
+        "role": "scene",
+        "displayName": "Jar glass sheen (3D)",
+        "canonical": "#cfc6ac",
+        "tonalRamp": [
+          "#1c1a12",
+          "#3a3525",
+          "#584f38",
+          "#62593f",
+          "#9d9580",
+          "#b9b29c",
+          "#cfc6ac",
+          "#ece8da"
+        ]
+      },
+      "scene-jar-neck": {
+        "role": "scene",
+        "displayName": "Jar neck glass (3D)",
+        "canonical": "#e9e6da",
+        "tonalRamp": [
+          "#1b1c18",
+          "#3b3d36",
+          "#62655b",
+          "#8e9185",
+          "#b7baae",
+          "#d8dad0",
+          "#f4f5ef",
+          "#fafbf7"
+        ]
+      },
+      "scene-jar-ghee": {
+        "role": "scene",
+        "displayName": "Ghee in the jar (3D)",
+        "canonical": "#f6f1e6",
+        "tonalRamp": [
+          "#1b1c18",
+          "#3b3d36",
+          "#62655b",
+          "#8e9185",
+          "#b7baae",
+          "#d8dad0",
+          "#f4f5ef",
+          "#fafbf7"
+        ]
+      },
+      "scene-lid-copper": {
+        "role": "scene",
+        "displayName": "Lid copper (3D)",
+        "canonical": "#bf7c5c",
+        "tonalRamp": [
+          "#2b160e",
+          "#55301f",
+          "#874f37",
+          "#bf7c5c",
+          "#d19a7f",
+          "#e0b9a5",
+          "#eed7cb",
+          "#f9efea"
+        ]
+      },
+      "scene-lid-band": {
+        "role": "scene",
+        "displayName": "Lid foot band (3D)",
+        "canonical": "#f0c98a",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-lid-liner": {
+        "role": "scene",
+        "displayName": "Lid liner (3D)",
+        "canonical": "#efe9dc",
+        "tonalRamp": [
+          "#1b1c18",
+          "#3b3d36",
+          "#62655b",
+          "#8e9185",
+          "#b7baae",
+          "#d8dad0",
+          "#f4f5ef",
+          "#fafbf7"
+        ]
+      },
+      "scene-label-ink": {
+        "role": "scene",
+        "displayName": "Jar label ink (3D)",
+        "canonical": "#4b2f22",
+        "tonalRamp": [
+          "#1a0f0a",
+          "#2f1c14",
+          "#4b2f22",
+          "#6f4a38",
+          "#977262",
+          "#bea195",
+          "#e0cfc8",
+          "#f5eeeb"
+        ]
+      },
+      "scene-light-key": {
+        "role": "scene",
+        "displayName": "Key light (3D)",
+        "canonical": "#fff0da",
+        "tonalRamp": [
+          "#2a1608",
+          "#4e2c12",
+          "#7a4721",
+          "#b5733c",
+          "#cf8c50",
+          "#e0a468",
+          "#edc79d",
+          "#f8ead8"
+        ]
+      },
+      "scene-light-back": {
+        "role": "scene",
+        "displayName": "Back light (3D)",
+        "canonical": "#bfe6dc",
+        "tonalRamp": [
+          "#041413",
+          "#08211f",
+          "#0c302d",
+          "#103f3b",
+          "#1e5a54",
+          "#3f7f77",
+          "#7fb3a9",
+          "#d6ebe5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (voice, arched)",
+        "purpose": "The hero headline and the closing line. Set on arcs over the plate's rim when the 3D stage runs; the straight clamp is the no-WebGL fallback."
+      },
+      "headline": {
+        "displayName": "Headline (voice)",
+        "purpose": "Section headings on white ground. Wide, sentence case, straight."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row titles and FAQ questions at 600; the same size at 500 carries values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and answers, capped between 38ch and 54ch."
+      },
+      "label": {
+        "displayName": "Label (fact)",
+        "purpose": "Condensed uppercase facts: nav links, definition terms, field labels, units."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "The wash counter from 1024px. Smaller steps: count-phone, count-price, count-total."
+      },
+      "deva": {
+        "displayName": "Devanagari",
+        "purpose": "The Sanskrit name at the moment the white arrives. Anek Devanagari at 112% width."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The washing's running line beside the counter, on phones."
+      },
+      "lead-wide": {
+        "displayName": "Lead (from 1024px)",
+        "purpose": "The washing's running line beside the counter, from 1024px."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Tag labels."
+      },
+      "control-small": {
+        "displayName": "Control, small",
+        "purpose": "The small tag's label in the nav."
+      },
+      "field": {
+        "displayName": "Field",
+        "purpose": "Text typed into a field."
+      },
+      "count-phone": {
+        "displayName": "Count (phones)",
+        "purpose": "The wash counter below 1024px."
+      },
+      "count-price": {
+        "displayName": "Count, price",
+        "purpose": "The price under the jar's details."
+      },
+      "count-total": {
+        "displayName": "Count, total",
+        "purpose": "The order total beside the quantity stepper."
+      },
+      "arc-close": {
+        "displayName": "Closing arc",
+        "purpose": "The closing line on the returning plate's rim. 56 units in a 1000-unit SVG viewBox, not CSS pixels."
+      },
+      "arc-close-phone": {
+        "displayName": "Closing arc (below 640px)",
+        "purpose": "The closing line below 640px. 50 viewBox units."
+      },
+      "arc-caption": {
+        "displayName": "Ring caption",
+        "purpose": "The caption on the footage ring. 8.4 units in a 232-unit SVG viewBox, not CSS pixels."
+      },
+      "arc-caption-phone": {
+        "displayName": "Ring caption (below 640px)",
+        "purpose": "The ring caption below 640px, sized up to 10.6 viewBox units as the ring shrinks."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-hairline",
+        "value": "0 1px 0 0 color-mix(in srgb, currentColor 14%, transparent)",
+        "purpose": "1px rule under the solid nav strip. Not a lift."
+      },
+      {
+        "name": "field-line-focus",
+        "value": "0 1.5px 0 #7a4721",
+        "purpose": "Doubles the field's bottom line in deep bronze on focus."
+      },
+      {
+        "name": "field-line-fault",
+        "value": "0 1.5px 0 #9b2c1f",
+        "purpose": "Doubles the field's bottom line in fault red when invalid."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-stamp",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Tag colour and tick-row transitions at 0.25s; press transform at 0.15s."
+      },
+      {
+        "name": "duration-control",
+        "value": "0.2s",
+        "purpose": "Disc and field state changes."
+      },
+      {
+        "name": "duration-nav",
+        "value": "300ms",
+        "purpose": "Nav text colour change between grounds, menu mark crossing, FAQ plus rotating 45 degrees."
+      },
+      {
+        "name": "stage-intro",
+        "value": "1.6s, 1 - (1 - t)^4",
+        "purpose": "Scene entrance: plate un-tilts and turns, headline arcs counter-rotate into centre, jar turns to face. Nothing travels vertically. Skipped under reduced motion."
+      },
+      {
+        "name": "stage-damp",
+        "value": "lambda 5 (jar pose), lambda 4 (pointer)",
+        "purpose": "Exponential damping of jar rotation, lid and pointer-follow in the 3D scene."
+      },
+      {
+        "name": "scroll-smooth",
+        "value": "Lenis lerp 0.09, smoothWheel",
+        "purpose": "Evens wheel scrolling so the scroll-driven plate turns steadily. Off under reduced motion."
+      },
+      {
+        "name": "wash-timeline",
+        "value": "count 0-100 over progress 0.05-0.78; wipe over 0.86-0.975",
+        "purpose": "One shared timeline for the counter, rim ticks, ghee and the circular white wipe."
+      },
+      {
+        "name": "canvas-reveal",
+        "value": "after 3 drawn frames",
+        "purpose": "The canvas stays hidden until three frames have drawn, so the plate never shows before the headline that rides it."
+      },
+      {
+        "name": "copy-fade",
+        "value": "opacity only, scroll-driven",
+        "purpose": "The counter block and the Sanskrit name block fade with scroll progress; they do not move."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "*, ::before, ::after { transition-duration: 0.01ms !important }",
+        "purpose": "Every CSS transition is cut under prefers-reduced-motion; the 3D scene renders settled and smooth scrolling is off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "sceneMaterials": [
+      {
+        "name": "plate",
+        "value": "metalness 1, roughness 0.36, hammered normal map",
+        "purpose": "Vertex colours scene-plate-bronze, -well, -crease, -edge."
+      },
+      {
+        "name": "rim-ticks",
+        "value": "roughness 0.55, metalness 0.1",
+        "purpose": "scene-tick-engraved when unfilled; near-white when filled."
+      },
+      {
+        "name": "ghee",
+        "value": "roughness 0.56 to 0.68, envMapIntensity 0.5",
+        "purpose": "scene-ghee-raw to scene-ghee-washed across the hundred washes."
+      },
+      {
+        "name": "water",
+        "value": "shader: floor relief from ripples, bright waterline thread",
+        "purpose": "Tints scene-water-deep and scene-water-sky; the waterline marks the wall and the ghee."
+      },
+      {
+        "name": "jar-glass",
+        "value": "roughness 0.62, clearcoat 0.2, sheen 0.2, envMapIntensity 0.5",
+        "purpose": "Frosted body in scene-jar-glass-base, -wall, -top with scene-jar-glass-sheen."
+      },
+      {
+        "name": "jar-neck",
+        "value": "roughness 0.12, opacity 0.5, clearcoat 1",
+        "purpose": "Clear neck glass in scene-jar-neck."
+      },
+      {
+        "name": "jar-ghee",
+        "value": "roughness 0.62",
+        "purpose": "The ghee seen inside the open jar, scene-jar-ghee."
+      },
+      {
+        "name": "lid",
+        "value": "copper metalness 1, roughness 0.34; band roughness 0.16; liner roughness 0.8",
+        "purpose": "scene-lid-copper, scene-lid-band, scene-lid-liner."
+      },
+      {
+        "name": "lights",
+        "value": "key 2.6, back 1.2, ACES filmic, exposure 1.05",
+        "purpose": "scene-light-key follows the pointer; scene-light-back is the cool rim."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tag, light (on verdigris)",
+      "kind": "button",
+      "refersTo": "tag-ghee",
+      "description": "Primary action on verdigris ground: the WhatsApp order in the hero and the close.",
+      "html": "<div class=\"ds-ground-patina\"><a class=\"ds-tag ds-tag-ghee\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>Order on WhatsApp · ₹200</a></div>",
+      "css": ".ds-ground-patina { background: var(--color-patina-800, #103f3b); padding: 24px; } .ds-tag { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem 1rem; border: 0; border-radius: 0.375rem; font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.15; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tag::after { content: \"\"; position: absolute; inset: auto 0.75rem 0.34rem; height: 0.28rem; background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 0.4375rem); opacity: 0.3; transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tag:hover::after, .ds-tag:focus-visible::after { opacity: 1; } .ds-tag:active { transform: translateY(1px) scale(0.99); } .ds-tag:focus-visible { outline: 2px solid var(--color-bronze-lit, #e0a468); outline-offset: 3px; } .ds-tag-ghee { background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); } .ds-tag-ghee:hover { background: var(--color-bronze-lit, #e0a468); color: var(--color-patina-950, #08211f); }"
+    },
+    {
+      "name": "Tag, dark (on washed white)",
+      "kind": "button",
+      "refersTo": "tag-patina",
+      "description": "Primary action on white ground: the order form's submit.",
+      "html": "<div class=\"ds-ground-ghee\"><button class=\"ds-tagp\" type=\"button\">Order on WhatsApp · ₹200</button></div>",
+      "css": ".ds-ground-ghee { background: var(--color-ghee, #f4f5ef); padding: 24px; } .ds-tagp { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem 1rem; border: 0; border-radius: 0.375rem; background: var(--color-patina-800, #103f3b); color: var(--color-ghee, #f4f5ef); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.15; white-space: nowrap; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tagp::after { content: \"\"; position: absolute; inset: auto 0.75rem 0.34rem; height: 0.28rem; background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 0.4375rem); opacity: 0.3; transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tagp:hover { background: var(--color-bronze-lit, #e0a468); color: var(--color-patina-950, #08211f); } .ds-tagp:hover::after, .ds-tagp:focus-visible::after { opacity: 1; } .ds-tagp:active { transform: translateY(1px) scale(0.99); } .ds-tagp:focus-visible { outline: 2px solid var(--color-bronze-deep, #7a4721); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag, small",
+      "kind": "button",
+      "refersTo": "tag-small",
+      "description": "The nav's order link. Flips between light and dark with the ground beneath the bar.",
+      "html": "<div class=\"ds-ground-patina-s\"><a class=\"ds-tag-s\" href=\"#\">Order · ₹200</a></div>",
+      "css": ".ds-ground-patina-s { background: var(--color-patina-800, #103f3b); padding: 24px; } .ds-tag-s { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.45rem 1rem 0.85rem; border-radius: 0.375rem; background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.9375rem; line-height: 1.15; white-space: nowrap; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tag-s::after { content: \"\"; position: absolute; inset: auto 0.6rem 0.3rem; height: 0.22rem; background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 0.4375rem); opacity: 0.3; transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-tag-s:hover { background: var(--color-bronze-lit, #e0a468); color: var(--color-patina-950, #08211f); } .ds-tag-s:hover::after, .ds-tag-s:focus-visible::after { opacity: 1; } .ds-tag-s:focus-visible { outline: 2px solid var(--color-bronze-lit, #e0a468); outline-offset: 3px; }"
+    },
+    {
+      "name": "Disc stepper",
+      "kind": "custom",
+      "refersTo": "disc",
+      "description": "Round outlined controls for quantity; the same disc marks an FAQ row as openable.",
+      "html": "<div class=\"ds-stepper\"><button class=\"ds-disc\" type=\"button\" aria-label=\"One jar fewer\" disabled><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><span class=\"ds-qty\">1 jar</span><button class=\"ds-disc\" type=\"button\" aria-label=\"One jar more\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></div>",
+      "css": ".ds-stepper { display: flex; align-items: center; gap: 1rem; padding: 24px; background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; } .ds-qty { min-width: 5.5rem; text-align: center; font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-disc { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; transition: background-color 0.2s, color 0.2s, opacity 0.2s; } .ds-disc:hover:not(:disabled) { background: var(--color-ink, #0d2a27); color: var(--color-ghee, #f4f5ef); border-color: var(--color-ink, #0d2a27); } .ds-disc:disabled { opacity: 0.3; cursor: default; } .ds-disc:focus-visible { outline: 2px solid var(--color-bronze-deep, #7a4721); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Line-only text field with a condensed label above. Shown at rest and invalid.",
+      "html": "<div class=\"ds-fields\"><label class=\"ds-field-wrap\"><span class=\"ds-fact\">Your name</span><input class=\"ds-field\" name=\"name\"></label><label class=\"ds-field-wrap\"><span class=\"ds-fact\">Mobile number</span><input class=\"ds-field\" name=\"phone\" value=\"12345\" aria-invalid=\"true\"><span class=\"ds-fault\">That mobile number is not 10 digits starting with 6 to 9. Check it and try again.</span></label></div>",
+      "css": ".ds-fields { display: grid; gap: 1.75rem; padding: 24px; background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; } .ds-field-wrap { display: block; } .ds-fact { font-stretch: 78%; font-weight: 600; font-size: 0.875rem; line-height: 1.2; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-ink-soft, #3d5d58); } .ds-field { display: block; width: 100%; padding: 0.7rem 0; border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--color-ink, #0d2a27) 45%, transparent); border-radius: 0; background: transparent; color: var(--color-ink, #0d2a27); font: inherit; font-size: 1.125rem; outline: none; caret-color: var(--color-bronze-deep, #7a4721); transition: border-color 0.2s, box-shadow 0.2s; } .ds-field:hover { border-bottom-color: var(--color-ink, #0d2a27); } .ds-field:focus-visible { border-bottom-color: var(--color-bronze-deep, #7a4721); box-shadow: 0 1.5px 0 var(--color-bronze-deep, #7a4721); } .ds-field[aria-invalid=\"true\"] { border-bottom-color: var(--color-fault, #9b2c1f); box-shadow: 0 1.5px 0 var(--color-fault, #9b2c1f); } .ds-fault { display: block; margin-top: 0.625rem; font-weight: 500; color: var(--color-fault, #9b2c1f); }"
+    },
+    {
+      "name": "Navigation bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Fixed bar in the colours of the section beneath it. Shown solid over verdigris.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">VAYASTHA</a><nav class=\"ds-nav-links\"><a href=\"#\">The washing</a><a href=\"#\">In the jar</a><a href=\"#\">Questions</a></nav><a class=\"ds-nav-tag\" href=\"#\">Order · ₹200</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; padding: 0 1.25rem; background: var(--color-patina-800, #103f3b); color: var(--color-ghee, #f4f5ef); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; } .ds-nav-mark { font-stretch: 125%; font-weight: 700; font-size: 1.0625rem; line-height: 1; letter-spacing: 0.2em; color: inherit; text-decoration: none; } .ds-nav-links { display: flex; gap: 2.25rem; } .ds-nav-links a { font-stretch: 78%; font-weight: 600; font-size: 0.875rem; line-height: 1.2; letter-spacing: 0.09em; text-transform: uppercase; color: inherit; text-decoration: none; text-decoration-color: var(--color-bronze-lit, #e0a468); text-decoration-thickness: 1px; text-underline-offset: 0.5em; } .ds-nav-links a:hover { text-decoration-line: underline; } .ds-nav a:focus-visible { outline: 2px solid var(--color-bronze-lit, #e0a468); outline-offset: 3px; border-radius: 2px; } .ds-nav-tag { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.45rem 1rem 0.85rem; border-radius: 0.375rem; background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); font-weight: 600; font-size: 0.9375rem; white-space: nowrap; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-tag::after { content: \"\"; position: absolute; inset: auto 0.6rem 0.3rem; height: 0.22rem; background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 0.4375rem); opacity: 0.3; } .ds-nav-tag:hover { background: var(--color-bronze-lit, #e0a468); color: var(--color-patina-950, #08211f); } .ds-nav-tag:hover::after { opacity: 1; }"
+    },
+    {
+      "name": "Hairline rows",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The only container: a definition list with a 1px rule above each row, condensed term left, value right.",
+      "html": "<dl class=\"ds-rows\"><div class=\"ds-row\"><dt>Method</dt><dd>100 times wash of cow's ghee with water (handmade)</dd></div><div class=\"ds-row\"><dt>Net quantity</dt><dd>10 gm</dd></div><div class=\"ds-row\"><dt>Storage</dt><dd>Store in a cool place</dd></div></dl>",
+      "css": ".ds-rows { margin: 0; padding: 24px; max-width: 38rem; background: var(--color-ghee, #f4f5ef); color: var(--color-ink, #0d2a27); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid color-mix(in srgb, var(--color-ink, #0d2a27) 15%, transparent); } .ds-row dt { padding-top: 0.375rem; font-stretch: 78%; font-weight: 600; font-size: 0.875rem; line-height: 1.2; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-ink-soft, #3d5d58); } .ds-row dd { margin: 0; font-size: 1.25rem; line-height: 1.375; font-weight: 500; }"
+    },
+    {
+      "name": "Wash counter",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The count in wide 800 tabular figures with its condensed unit beside it, on verdigris.",
+      "html": "<p class=\"ds-count-wrap\"><span class=\"ds-count\">34</span><span class=\"ds-count-unit\">of 100<br>washes</span></p>",
+      "css": ".ds-count-wrap { display: flex; align-items: flex-end; gap: 0.75rem; margin: 0; padding: 24px; background: var(--color-patina-800, #103f3b); color: var(--color-ghee, #f4f5ef); font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif; } .ds-count { font-stretch: 125%; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 6rem; line-height: 0.86; letter-spacing: -0.035em; } .ds-count-unit { padding-bottom: 0.625rem; font-stretch: 78%; font-weight: 600; font-size: 0.875rem; line-height: 1.2; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-verdigris, #9fd0c2); }"
+    },
+    {
+      "name": "Tick ring",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A hundred radial ticks around a circular crop, every tenth longer. Frames the washing footage; drawn here as dashed circles in place of the hundred lines.",
+      "html": "<div class=\"ds-ring\"><svg viewBox=\"-16 -16 232 232\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"100\" r=\"94.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-dasharray=\"0.6 5.353\"/><circle cx=\"100\" cy=\"100\" r=\"93.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7.5\" stroke-dasharray=\"1 57.59\"/></svg><div class=\"ds-ring-crop\"></div></div>",
+      "css": ".ds-ring { position: relative; width: 15rem; aspect-ratio: 1; padding: 0; background: var(--color-ghee, #f4f5ef); color: var(--color-bronze-deep, #7a4721); } .ds-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } .ds-ring-crop { position: absolute; inset: 14.3%; border-radius: 50%; background: var(--color-patina-900, #0c302d); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kansa Thali",
+    "overview": "The page is the bronze washing plate seen from above. A single real-time 3D scene (a hammered bronze plate, moving water, a mound of ghee, the jar) sits on one fixed canvas between each section's ground and its copy, and the layout tells it where to stand. Scrolling washes the ghee a hundred times: it turns from yellow to white, the plate's hundred rim ticks fill one by one, and at the hundredth wash the white floods out of the plate in a growing circle and becomes the ground for everything after.\n\nSo the system has two grounds and one material. Verdigris is the ground before and during the washing and again at the close; washed-ghee white is the ground for everything the visitor reads afterwards. Bronze belongs to the plate and to the edges a hand touches: focus rings, hover states, the selection highlight. Type is one family ranked by width, wide for the voice and condensed for facts, and the largest lines ride arcs concentric with the plate. Content on the white ground is plain hairline-ruled rows; there are no cards, panels or decorative containers anywhere in the build.\n\nMotion turns about the plate's centre. The plate tilts from a still life to top-down, the headline's two arcs counter-rotate into place, the jar spins on its own axis and its lid swings open, the white wipes outward as a circle. Copy that arrives fades; it does not travel. The page stays complete without WebGL (a straight headline and jar photographs stand in) and settles instantly under reduced motion.",
+    "keyCharacteristics": [
+      "One fixed WebGL stage, positioned by invisible anchor boxes in the layout",
+      "Two grounds: verdigris before the hundredth wash, washed white after it",
+      "Bronze only on the plate and on interaction edges",
+      "One type family, ranked by width: 125% speaks, 78% states facts",
+      "Display type on arcs concentric with the plate",
+      "Hundred-tick ring as the recurring count: plate rim, footage ring, tag edge",
+      "Stamped tags and round discs as the only controls; hairline rows as the only structure"
+    ],
+    "rules": [
+      {
+        "name": "The Two Grounds Rule",
+        "body": "A section is either verdigris or washed white, declared once on the section. Text, focus colour and tag variant all follow from the ground: ghee text, lit-bronze focus and the light tag on verdigris; ink text, deep-bronze focus and the dark tag on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Touched Edge Rule",
+        "body": "Flat bronze appears only where a hand or cursor is: hover, focus, selection, caret, scrollbar. It is never a ground, a text colour for prose, or a decorative fill. The one resting use is the footage ring and the discount label, both in deep bronze on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lit Metal Rule",
+        "body": "The plate, water, ghee and jar get their colour from materials and light in the 3D scene (bronze vertex colours, a warm key light and a cool verdigris back light). Those values are recorded under the `scene-` prefix and belong to the 3D materials only; do not use them for UI.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Rule",
+        "body": "Rank is set by width before size or weight. 125% is the voice (headlines, counts, the wordmark), 78% uppercase is a fact, normal width is reading text. Do not add a second family to get contrast.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wordmark Exception",
+        "body": "VAYASTHA in the nav is the wide voice at 1.0625rem with tracking opened to 0.2em. It is the only tracked-out wide type.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Face Exception",
+        "body": "Cormorant Garamond (500) is loaded for one job: redrawing \"Shatdhaut ghrit\" on the 3D jar's label so it matches the printed jar. It never appears in the page's own type.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Stage Rule",
+        "body": "There is one canvas and one scene. The plate and jar travel between anchor boxes; they are never duplicated, and nothing else on the page is given depth to compete with them.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do declare each section's ground once (verdigris or washed white) and take text, focus and tag colours from it.",
+      "Do rank type by width: 125% for the voice and counts, 78% uppercase for facts, normal width for reading.",
+      "Do set the largest lines on arcs concentric with the plate when the plate is in view, and keep a straight fallback for when it is not.",
+      "Do structure content as hairline-ruled rows (1px, 15% of the text colour) in a column no wider than 38rem.",
+      "Do keep every control a stamped tag or a round disc, at least 2.75rem in its smallest dimension.",
+      "Do make things turn, open or grow from the plate's centre; keep entrances to a rotation, a circular wipe, or a fade.",
+      "Do place new 3D moments by adding an anchor box for the existing plate or jar, and give each a no-WebGL still.",
+      "Do keep bronze for hover, focus, selection and the tick ring."
+    ],
+    "donts": [
+      "Don't add a second canvas, a duplicate plate or jar, or a box-shadow lift on any surface.",
+      "Don't use flat bronze as a ground or for prose text.",
+      "Don't add a second type family to the page; Cormorant Garamond is for the jar's printed label in 3D only.",
+      "Don't use verdigris bloom text on white ground or soft ink on verdigris.",
+      "Don't put content in cards, panels or tinted boxes; the build has none.",
+      "Don't slide or lift elements into place; nothing in the build enters by travelling.",
+      "Don't use the `scene-` colours for UI; they are lit 3D materials.",
+      "Don't use fault red for anything but an invalid field and its message."
+    ]
+  }
+}
