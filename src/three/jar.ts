@@ -145,7 +145,13 @@ function drawLabel(canvas: HTMLCanvasElement, fonts: { wordmark: string; name: s
     ctx.stroke();
     ctx.restore();
   };
-  ctx.lineWidth = 5;
+  // Layout measured off the product photo: the lotus starts just under the shoulder, the
+  // wordmark spans about half the jar's width, the weight sits just above the foot.
+  ctx.save();
+  ctx.translate(512, 194);
+  ctx.scale(1.1, 1.1);
+  ctx.translate(-512, -232);
+  ctx.lineWidth = 6;
   petal(-66, 122, 46);
   petal(66, 122, 46);
   petal(-34, 132, 44);
@@ -159,26 +165,28 @@ function drawLabel(canvas: HTMLCanvasElement, fonts: { wordmark: string; name: s
     ctx.ellipse(x, 226, 5, 5, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.restore();
 
-  ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  const tracked = (text: string, y: number, font: string, tracking: number) => {
+  // Centred, letter-spaced text, squeezed horizontally if it would run wider than maxWidth.
+  const tracked = (text: string, y: number, font: string, tracking: number, maxWidth: number) => {
     ctx.font = font;
     const widths = [...text].map((ch) => ctx.measureText(ch).width);
     const total = widths.reduce((a, b) => a + b, 0) + tracking * (text.length - 1);
-    let x = 512 - total / 2;
+    ctx.save();
+    ctx.translate(512, y);
+    ctx.scale(Math.min(1, maxWidth / total), 1);
     ctx.textAlign = "left";
+    let x = -total / 2;
     [...text].forEach((ch, i) => {
-      ctx.fillText(ch, x, y);
+      ctx.fillText(ch, x, 0);
       x += widths[i] + tracking;
     });
-    ctx.textAlign = "center";
+    ctx.restore();
   };
-  tracked("VAYASTHA", 352, `300 84px ${fonts.wordmark}`, 20);
-  ctx.font = `500 84px ${fonts.name}`;
-  ctx.fillText("Shatdhaut ghrit", 512, 480);
-  ctx.font = `300 44px ${fonts.wordmark}`;
-  ctx.fillText("10g", 512, 566);
+  tracked("VAYASTHA", 326, `400 140px ${fonts.wordmark}`, 14, 610);
+  tracked("Shatdhaut ghrit", 500, `500 118px ${fonts.name}`, 0, 690);
+  tracked("10g", 622, `400 62px ${fonts.wordmark}`, 0, 200);
 }
 
 export type Jar = {
@@ -252,7 +260,7 @@ export function createJar(fonts: { wordmark: string; name: string }): Jar {
   labelMap.anisotropy = 8;
 
   const label = new THREE.Mesh(
-    keep(new THREE.CylinderGeometry(R + 0.004, R + 0.004, 0.88, 64, 1, true, -0.82, 1.64)),
+    keep(new THREE.CylinderGeometry(R + 0.004, R + 0.004, 1.02, 64, 1, true, -0.82, 1.64)),
     keep(
       new THREE.MeshStandardMaterial({
         map: labelMap,
@@ -264,7 +272,7 @@ export function createJar(fonts: { wordmark: string; name: string }): Jar {
       }),
     ),
   );
-  label.position.y = 0.66;
+  label.position.y = 0.64;
   label.renderOrder = 1;
   group.add(label);
 

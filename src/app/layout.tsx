@@ -21,7 +21,15 @@ export const viewport: Viewport = { themeColor: "#103f3b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${anek.variable} ${anekDeva.variable} ${labelFace.variable}`}>
+    // suppressHydrationWarning: the script below sets data-theme before React hydrates.
+    <html lang="en" className={`${anek.variable} ${anekDeva.variable} ${labelFace.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <noscript>
           <style>{`.hero-title{opacity:1!important}`}</style>

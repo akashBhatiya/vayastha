@@ -442,14 +442,14 @@ export function createPlate(): Plate {
   };
   setWash(0);
 
-  // Soft contact shadow on whatever ground the page paints behind the plate.
+  // Soft contact shadow, pure black so it darkens whichever theme ground is behind it without tinting it.
   const shadowCanvas = document.createElement("canvas");
   shadowCanvas.width = shadowCanvas.height = 256;
   const sctx = shadowCanvas.getContext("2d")!;
   const sg = sctx.createRadialGradient(128, 128, 84, 128, 128, 128);
-  sg.addColorStop(0, "rgba(2,14,13,.5)");
-  sg.addColorStop(0.45, "rgba(2,14,13,.2)");
-  sg.addColorStop(1, "rgba(2,14,13,0)");
+  sg.addColorStop(0, "rgba(0,0,0,.5)");
+  sg.addColorStop(0.45, "rgba(0,0,0,.2)");
+  sg.addColorStop(1, "rgba(0,0,0,0)");
   sctx.fillStyle = sg;
   sctx.fillRect(0, 0, 256, 256);
   dither(sctx, 256);

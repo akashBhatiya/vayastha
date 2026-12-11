@@ -36,9 +36,9 @@ function softDisc(inner: number, strength: number) {
   canvas.width = canvas.height = 256;
   const ctx = canvas.getContext("2d")!;
   const g = ctx.createRadialGradient(128, 128, inner * 128, 128, 128, 128);
-  g.addColorStop(0, `rgba(28,24,18,${strength})`);
-  g.addColorStop(0.4, `rgba(28,24,18,${strength * 0.36})`);
-  g.addColorStop(1, "rgba(28,24,18,0)");
+  g.addColorStop(0, `rgba(0,0,0,${strength})`);
+  g.addColorStop(0.4, `rgba(0,0,0,${strength * 0.36})`);
+  g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
   dither(ctx, 256);
@@ -300,7 +300,8 @@ export function mountStage(
       }
       place(jarHolder, jDetail.cx, jDetail.cy, jDetail.h / jar.height, 0, vw, vh);
       targetX = mix(0.22, 0.5, open);
-      targetY = mix(-0.5, 0.3, q) + pointer.sx * 0.25;
+      // A gentle turn either side of front-on, so the printed label stays readable.
+      targetY = mix(-0.2, 0.2, q) + pointer.sx * 0.12;
     }
     jarHolder.visible = jarOn;
     if (jarOn) {

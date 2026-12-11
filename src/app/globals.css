@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme inline {
+/* Not inline: utilities read var(--color-*), so html[data-theme] below can swap them. */
+@theme {
   /* Verdigris: the ground of the hero, the washing and the close. */
   --color-patina-950: #08211f;
   --color-patina-900: #0c302d;
@@ -15,9 +16,28 @@
   --color-ink: #0d2a27;
   --color-ink-soft: #3d5d58;
   --color-fault: #9b2c1f;
+}
+
+@theme inline {
   --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
   --font-deva: var(--font-anek-deva), var(--font-anek), sans-serif;
 }
+
+/* ── Themes: each is a 5-step ramp, lightest (--t1) to darkest (--t5). The bronze tokens are
+   never remapped, so the kansa thali and every copper edge stay copper in every theme. ── */
+html[data-theme] {
+  --color-patina-950: color-mix(in srgb, var(--t5) 70%, black);
+  --color-patina-900: color-mix(in srgb, var(--t5) 85%, black);
+  --color-patina-800: var(--t5);
+  --color-verdigris: var(--t3);
+  --color-ghee: var(--t1);
+  --color-ink: color-mix(in srgb, var(--t5) 80%, black);
+  --color-ink-soft: color-mix(in srgb, var(--t4) 55%, var(--t5));
+}
+html[data-theme="sandal"] { --t1: #f8f3ed; --t2: #e8d5cc; --t3: #c69c87; --t4: #9b7165; --t5: #493a35; }
+html[data-theme="slate"] { --t1: #ffffff; --t2: #eff4f7; --t3: #d4e2e9; --t4: #8daab9; --t5: #344b5a; }
+html[data-theme="rose"] { --t1: #fff7f6; --t2: #f8e2e3; --t3: #eabfc4; --t4: #c9828d; --t5: #633e45; }
+html[data-theme="sand"] { --t1: #faf7f0; --t2: #e9e0d0; --t3: #c9b58d; --t4: #a48b5b; --t5: #40392e; }
 
 html {
   background: var(--color-patina-800);

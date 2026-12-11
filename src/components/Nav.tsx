@@ -1,11 +1,92 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Palette } from "lucide-react";
 import { navLinks, product } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 // "bare" tones leave the bar transparent: used where the 3D scene, not copy, sits beneath it.
 type Tone = "dark" | "dark-bare" | "light" | "light-bare" | "deep";
+
+// Swatch = the theme's darkest step (its ground); "" is the original verdigris.
+const themes = [
+  { id: "", name: "Patina", swatch: "#103f3b" },
+  { id: "sandal", name: "Sandal", swatch: "#493a35" },
+  { id: "slate", name: "Slate", swatch: "#344b5a" },
+  { id: "rose", name: "Rose", swatch: "#633e45" },
+  { id: "sand", name: "Sand", swatch: "#40392e" },
+];
+
+function ThemePicker() {
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
+
+  useEffect(() => setCurrent(document.documentElement.dataset.theme ?? ""), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const away = (e: PointerEvent) => !(e.target as Element).closest("[data-theme-picker]") && setOpen(false);
+    window.addEventListener("keydown", close);
+    window.addEventListener("pointerdown", away);
+    return () => {
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("pointerdown", away);
+    };
+  }, [open]);
+
+  const pick = (id: string) => {
+    const root = document.documentElement;
+    if (id) root.dataset.theme = id;
+    else delete root.dataset.theme;
+    try {
+      if (id) localStorage.setItem("theme", id);
+      else localStorage.removeItem("theme");
+    } catch {}
+    setCurrent(id);
+    setOpen(false);
+  };
+
+  return (
+    <div className="relative" data-theme-picker>
+      <button
+        type="button"
+        aria-label="Change colour theme"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen(!open)}
+        className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-current transition-colors hover:bg-current/15"
+      >
+        <Palette size={18} strokeWidth={1.75} aria-hidden />
+      </button>
+      {open && (
+        <ul
+          role="menu"
+          aria-label="Colour theme"
+          className="absolute right-0 top-[calc(100%+.5rem)] min-w-40 rounded-lg bg-ghee p-1.5 text-ink shadow-lg ring-1 ring-ink/10"
+        >
+          {themes.map((t) => (
+            <li key={t.id} role="none">
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={current === t.id}
+                onClick={() => pick(t.id)}
+                className={cn(
+                  "fact flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left hover:bg-ink/8",
+                  current === t.id && "bg-ink/10",
+                )}
+              >
+                <span className="h-4 w-4 shrink-0 rounded-full ring-1 ring-ink/20" style={{ background: t.swatch }} aria-hidden />
+                {t.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 // The bar takes its colours from whichever section sits under it: bare over the 3D scene,
 // a solid strip once copy starts scrolling beneath.
@@ -87,6 +168,7 @@ export default function Nav() {
           >
             Order · ₹{product.price}
           </a>
+          <ThemePicker />
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
