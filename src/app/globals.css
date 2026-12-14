@@ -151,9 +151,9 @@ html[data-webgl="off"] .stage-still {
 }
 .jar-hero {
   position: absolute;
-  right: 3vw;
+  right: 7vw;
   bottom: max(27svh, 13rem);
-  height: 20svh;
+  height: 17svh;
   aspect-ratio: 1 / 1.02;
   pointer-events: none;
 }
@@ -213,7 +213,7 @@ html[data-webgl="off"] .arch {
   .jar-hero {
     right: 6vw;
     bottom: 9svh;
-    height: 35svh;
+    height: 30svh;
   }
   .hero-copy {
     inset: auto auto 8svh 4vw;
@@ -328,7 +328,7 @@ html[data-webgl="off"] .arch {
   position: absolute;
   left: 41%;
   top: 54%;
-  height: 25svh;
+  height: 21.5svh;
   aspect-ratio: 1 / 1.02;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -342,7 +342,7 @@ html[data-webgl="off"] .arch {
   .jar-detail {
     left: 48%;
     top: 52%;
-    height: 36svh;
+    height: 31svh;
   }
 }
 

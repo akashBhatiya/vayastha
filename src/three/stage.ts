@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createRig } from "./rig";
-import { createJar } from "./jar";
+import { CREAM_FLAT, createJar } from "./jar";
 import { createPlate, dither, RIM_HEIGHT } from "./plate";
 import { washCount, wipeAmount } from "@/lib/wash";
 import { clamp, smoothstep } from "@/lib/utils";
@@ -80,14 +80,20 @@ export function mountStage(
   jarSpin.add(jar.group);
   jarTilt.add(jarSpin);
   jarHolder.add(jarTilt);
-  const shadowTex = softDisc(0.4, 0.42);
+  const shadowTex = softDisc(0.56, 0.42);
   const shadowGeo = new THREE.PlaneGeometry(3.1, 3.1);
   shadowGeo.rotateX(-Math.PI / 2);
   const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
   const jarShadow = new THREE.Mesh(shadowGeo, shadowMat);
   jarShadow.position.set(0.12, -jar.height / 2 + 0.005, 0.1);
   jarShadow.renderOrder = -1;
-  jarTilt.add(jarShadow);
+  // The lid's own shadow, darkening as it comes down to the table.
+  const lidShadowMat = shadowMat.clone();
+  const lidShadow = new THREE.Mesh(shadowGeo, lidShadowMat);
+  lidShadow.position.set(0.95, jarShadow.position.y, 0.4);
+  lidShadow.scale.setScalar(0.75);
+  lidShadow.renderOrder = -1;
+  jarTilt.add(jarShadow, lidShadow);
   jarHolder.visible = false;
   scene.add(jarHolder);
 
@@ -314,19 +320,22 @@ export function mountStage(
       jarTilt.rotation.x = rotX;
       jarSpin.rotation.y = rotY;
       // Lift clear, carry out past the shoulder, then tip and set down: staged so the lid
-      // never passes through the neck on its way. Open, it leans on the frosted body below
-      // the shoulder, its foot on the table, leaving the glass rim and the ghee in view.
+      // never passes through the neck on its way. Open, it leans on the neck's rim, its foot
+      // on the table and its gold top turned a little toward the viewer.
       const lift = smoothstep(0, 0.4, lid);
       const out = smoothstep(0.2, 0.62, lid);
       const down = smoothstep(0.5, 1, lid);
       const tip = smoothstep(0.3, 0.85, lid);
-      jar.lid.position.set(1.8 * out, mix(jar.lidRest + 0.55 * lift, 0.545, down), -0.25 * out);
-      jar.lid.rotation.z = -0.6 * tip;
+      jar.lid.position.set(1.8 * out - 0.61 * down, mix(jar.lidRest + 0.62 * lift, 0.837, down), 0.435 * down);
+      jar.lid.rotation.set(0, -0.35 * tip, -1.05 * tip);
+      // The ghee draws up to its point only once the lid is clear of it.
+      jar.cream.scale.y = mix(CREAM_FLAT, 1, smoothstep(0.5, 0.85, lid));
       jar.group.position.x = -0.5 * out;
       // Jar and lid side by side are wider than the jar alone: draw the pair a touch smaller
       // so neither runs off the column edge or under the copy.
       jarHolder.scale.multiplyScalar(1 - 0.2 * out);
-      jarShadow.position.x = 0.12 + 0.5 * out;
+      jarShadow.position.x = 0.12 - 0.5 * out;
+      lidShadowMat.opacity = down;
     }
 
     // The page reveals the canvas only once a few frames have drawn, so the plate never
@@ -352,6 +361,7 @@ export function mountStage(
     shadowTex.dispose();
     shadowGeo.dispose();
     shadowMat.dispose();
+    lidShadowMat.dispose();
     rig.dispose();
   };
 }

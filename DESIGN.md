@@ -22,14 +22,11 @@ colors:
   scene-ghee-washed: "#f8f6ee"
   scene-water-deep: "#07302d"
   scene-water-sky: "#d9efe8"
-  scene-jar-glass-base: "#9d9580"
-  scene-jar-glass-wall: "#62593f"
-  scene-jar-glass-top: "#584f38"
-  scene-jar-glass-sheen: "#cfc6ac"
-  scene-jar-neck: "#e9e6da"
-  scene-jar-ghee: "#f6f1e6"
-  scene-lid-copper: "#bf7c5c"
-  scene-lid-band: "#f0c98a"
+  scene-jar-glass: "#8d7a64"
+  scene-jar-cup: "#ab8d6e"
+  scene-jar-ghee: "#c2a482"
+  scene-lid-gold: "#c79c66"
+  scene-lid-top: "#9c6a2a"
   scene-lid-liner: "#efe9dc"
   scene-label-ink: "#4b2f22"
   scene-light-key: "#fff0da"
@@ -266,8 +263,8 @@ Colours set on three.js materials and lights. They are seen through lighting and
 - **Plate** (`scene-plate-bronze`, with `scene-plate-well` on the floor of the well, `scene-plate-crease` in the fold and `scene-plate-edge` at the lip): hammered metal, fully metallic, roughness 0.36. Unfilled rim ticks are `scene-tick-engraved`; filled ticks glow near-white.
 - **Ghee on the plate** (`scene-ghee-raw` to `scene-ghee-washed`): the mound's colour across the hundred washes, with roughness rising from 0.56 to 0.68.
 - **Water** (`scene-water-deep`, `scene-water-sky`): the shader's two tints. Ripples shade the plate's floor, and a bright waterline thread marks the wall and the ghee.
-- **Jar glass** (`scene-jar-glass-base`, `scene-jar-glass-wall`, `scene-jar-glass-top`, sheen `scene-jar-glass-sheen`): frosted glass, roughness 0.62, light clearcoat and sheen (0.2 each). The clear neck is `scene-jar-neck` at half opacity; the ghee inside the jar is `scene-jar-ghee`.
-- **Lid** (`scene-lid-copper`, foot band `scene-lid-band`, liner `scene-lid-liner`): copper-toned metal, fully metallic, with a brighter band at its foot and a matte liner seen when it is open.
+- **Jar glass** (`scene-jar-glass`): clear, thick-walled glass over a solid clear foot, see-through face on, with a dark refracted band and a bright hairline at its edges so it keeps its outline on pale and dark grounds. It holds an opaque cream cup (`scene-jar-cup`); the ghee inside is `scene-jar-ghee`. Both are set darker than they render, because the key light lifts them.
+- **Lid** (`scene-lid-gold`, top `scene-lid-top`, liner `scene-lid-liner`): fully metallic gold, polished on the side and satin on top, with a matte liner inside. Open, it leans on the neck's rim.
 - **Label** (`scene-label-ink`): the lotus and lettering drawn on the jar.
 - **Lights** (`scene-light-key`, `scene-light-back`): a warm key that follows the pointer and a cool verdigris back light, under ACES filmic tone mapping.
 
